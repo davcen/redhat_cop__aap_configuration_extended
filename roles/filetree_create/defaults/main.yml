@@ -192,4 +192,7 @@ valid_tags:
   - hub_ee_images
 
 controller_api_endpoint_path: api/controller/v2
+
+# Skip dynamic check that doesn't work on AAP 2.4
+__pah_available: false
 ...

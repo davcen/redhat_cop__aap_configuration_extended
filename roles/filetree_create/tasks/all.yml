@@ -51,6 +51,7 @@
     controller_organization_id: "{{ organization_id }}"
 
 - name: "Block to check if the PAH instance is available"
+  when: false
   block:
     - name: "Set the fact to control whether the PAH is available or not"
       ansible.builtin.set_fact:
