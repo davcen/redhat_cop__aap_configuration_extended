@@ -21,7 +21,7 @@
         controller_organization_id: "{{ __controller_org.id }}"
         controller_organization_ansible_id: "{{ __controller_org.ansible_id | default(none) }}"
       vars:
-        __controller_org: "{{ lookup('ansible.platform.gateway_api', 'api/controller/v2/organizations',
+        __controller_org: "{{ lookup('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/organizations',
                                     query_params={'name': organization_filter},
                                     host=aap_hostname, oauth_token=__filetree_create_oauth_token,
                                     verify_ssl=aap_validate_certs)

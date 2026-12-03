@@ -190,4 +190,6 @@ valid_tags:
   - hub_ee_registries
   - hub_ee_repositories
   - hub_ee_images
+
+controller_api_endpoint_path: api/controller/v2
 ...

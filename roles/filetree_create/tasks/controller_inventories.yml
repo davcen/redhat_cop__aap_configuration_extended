@@ -1,7 +1,7 @@
 ---
 - name: "Get the inventories from the API"
   ansible.builtin.set_fact:
-    inventory_lookvar: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/inventories/',
+    inventory_lookvar: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/inventories/',
                                  query_params=(query_params | combine({'organization': controller_organization_id} if controller_organization_id is defined and inventory_name is not defined and inventory_id is not defined else {},
                                    {'name': inventory_name} if inventory_name is defined else {},
                                    {'id': inventory_id} if inventory_id is defined and inventory_name is not defined else {})),

@@ -14,22 +14,22 @@
 {% set routes = {
   'shared.organization': ('organizations', 'api/gateway/v1/organizations/', none, []),
   'shared.team': ('teams', 'api/gateway/v1/teams/', none, []),
-  'awx.project': ('awx.project', 'api/controller/v2/projects/', 'project',
+  'awx.project': ('awx.project', controller_api_endpoint_path ~ '/projects/', 'project',
                   ['controller_projects', 'controller', 'all']),
-  'awx.inventory': ('awx.inventory', 'api/controller/v2/inventories/', 'inventory',
+  'awx.inventory': ('awx.inventory', controller_api_endpoint_path ~ '/inventories/', 'inventory',
                     ['controller_inventories', 'controller', 'all']),
-  'awx.credential': ('awx.credential', 'api/controller/v2/credentials/', 'credential',
+  'awx.credential': ('awx.credential', controller_api_endpoint_path ~ '/credentials/', 'credential',
                      ['controller_credentials', 'controller', 'all']),
-  'awx.jobtemplate': ('awx.jobtemplate', 'api/controller/v2/job_templates/', 'job_template',
+  'awx.jobtemplate': ('awx.jobtemplate', controller_api_endpoint_path ~ '/job_templates/', 'job_template',
                       ['controller_job_templates', 'controller', 'all']),
-  'awx.workflowjobtemplate': ('awx.workflowjobtemplate', 'api/controller/v2/workflow_job_templates/',
+  'awx.workflowjobtemplate': ('awx.workflowjobtemplate', controller_api_endpoint_path ~ '/workflow_job_templates/',
                               'workflow_job_template',
                               ['controller_workflow_job_templates', 'controller', 'all']),
-  'awx.executionenvironment': ('awx.executionenvironment', 'api/controller/v2/execution_environments/',
+  'awx.executionenvironment': ('awx.executionenvironment', controller_api_endpoint_path ~ '/execution_environments/',
                                none, []),
-  'awx.instancegroup': ('awx.instancegroup', 'api/controller/v2/instance_groups/', 'instance_group',
+  'awx.instancegroup': ('awx.instancegroup', controller_api_endpoint_path ~ '/instance_groups/', 'instance_group',
                         ['controller_instance_groups', 'controller', 'all']),
-  'awx.notificationtemplate': ('awx.notificationtemplate', 'api/controller/v2/notification_templates/',
+  'awx.notificationtemplate': ('awx.notificationtemplate', controller_api_endpoint_path ~ '/notification_templates/',
                                none, []),
   'eda.project': ('eda.project', 'api/eda/v1/projects/', none, []),
   'eda.activation': ('eda.activation', 'api/eda/v1/activations/', none, []),
@@ -127,7 +127,7 @@
 {%         set _org_endpoint = 'api/gateway/v1/organizations/'
              if (ct.value | string).startswith('shared.')
              else ('api/eda/v1/organizations/' if (ct.value | string).startswith('eda.')
-                   else 'api/controller/v2/organizations/') %}
+                   else controller_api_endpoint_path ~ '/organizations/') %}
 {%         set _orgs = query('ansible.platform.gateway_api', _org_endpoint,
              query_params={'id': _org_id}, host=aap_hostname,
              oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,

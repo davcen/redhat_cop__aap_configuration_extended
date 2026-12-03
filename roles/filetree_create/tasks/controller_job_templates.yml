@@ -1,7 +1,7 @@
 ---
 - name: "Get current Job Templates from the API"
   ansible.builtin.set_fact:
-    job_templates_lookvar: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/job_templates/',
+    job_templates_lookvar: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/job_templates/',
                                      query_params=(query_params | combine({'organization': controller_organization_id} if controller_organization_id is defined else {},
                                                                           {'project': project_id} if project_id is defined else {},
                                                                           {'name': job_template_name} if job_template_name is defined else {},
@@ -67,7 +67,7 @@
     - name: "Fetch related project details for extra dependencies"
       when: related_project_name is defined
       ansible.builtin.set_fact:
-        related_project_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/projects/',
+        related_project_detail: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/projects/',
                                           query_params={'name': related_project_name},
                                           host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                           return_all=true, max_objects=query_controller_api_max_objects)
@@ -93,7 +93,7 @@
         - name: "Query related credentials by name"
           when: (related_credential_names | default([]) | length) > 0
           ansible.builtin.set_fact:
-            related_credentials_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/credentials/',
+            related_credentials_detail: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/credentials/',
                                                   query_params={'name__in': related_credential_names | join(',')},
                                                   host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                   return_all=true, max_objects=query_controller_api_max_objects) }}"
@@ -113,7 +113,7 @@
         - name: "Query related execution environments by name"
           when: (related_ee_names | default([]) | length) > 0
           ansible.builtin.set_fact:
-            related_ees_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/execution_environments/',
+            related_ees_detail: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/execution_environments/',
                                           query_params={'name__in': related_ee_names | join(',')},
                                           host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                           return_all=true, max_objects=query_controller_api_max_objects) }}"
@@ -135,11 +135,11 @@
         - name: "Re-query credentials after EE credential extension"
           when: (related_credential_names | default([]) | length) > 0
           ansible.builtin.set_fact:
-            related_credentials_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/credentials/',
+            related_credentials_detail: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/credentials/',
                                                   query_params={'name__in': related_credential_names | join(',')},
                                                   host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                   return_all=true, max_objects=query_controller_api_max_objects) }}"
-            related_credential_type_names: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/credentials/',
+            related_credential_type_names: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/credentials/',
                                                      query_params={'name__in': related_credential_names | join(',')},
                                                      host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                      return_all=true, max_objects=query_controller_api_max_objects)
@@ -197,7 +197,7 @@
       block:
         - name: "Query inventory by name to resolve inventory sources"
           ansible.builtin.set_fact:
-            related_inventory_detail: "{{ query('ansible.platform.gateway_api', 'api/controller/v2/inventories/',
+            related_inventory_detail: "{{ query('ansible.platform.gateway_api', controller_api_endpoint_path ~ '/inventories/',
                                                 query_params={'name': related_inventory_name},
                                                 host=aap_hostname, oauth_token=__filetree_create_oauth_token, verify_ssl=aap_validate_certs,
                                                 return_all=true, max_objects=query_controller_api_max_objects)
